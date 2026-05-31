@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>СарНайт | Круглосуточная доставка в Саратове</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f0f2a 100%);
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header {
+            position: sticky; top: 0;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ff6b0044;
+            padding: 16px 0;
+            z-index: 1000;
+        }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .logo img { height: 50px; }
+        .logo p { font-size: 12px; color: #ff6b00; margin-top: 5px; }
+        .nav-links { display: flex; gap: 32px; flex-wrap: wrap; }
+        .nav-links a { color: #ffffff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #ff6b00; }
+        .cart-icon {
+            cursor: pointer; background: #ff6b00; padding: 10px 18px; border-radius: 40px;
+            display: flex; align-items: center; gap: 10px; transition: 0.3s;
+        }
+        .cart-icon:hover { background: #e05f00; }
+        .cart-count { background: white; color: #ff6b00; border-radius: 20px; padding: 2px 8px; font-size: 12px; font-weight: bold; }
+        .hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+        }
+        .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .hero-text { flex: 1; }
+        .hero-text .badge {
+            display: inline-block; background: #ff6b0022; color: #ff6b00;
+            padding: 6px 14px; border-radius: 30px; font-size: 14px; margin-bottom: 20px;
+        }
+        .hero-text h1 { font-size: 48px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        .hero-text h1 span { color: #ff6b00; }
+        .hero-text p { font-size: 18px; color: #cccccc; margin-bottom: 30px; }
+        .hero-features { display: flex; gap: 25px; flex-wrap: wrap; margin: 30px 0; }
+        .hero-feature i { font-size: 22px; color: #ff6b00; margin-right: 8px; }
+        .hero-right { flex: 1; text-align: center; min-height: 300px; background-size: contain; background-position: center; background-repeat: no-repeat; }
+        section { padding: 60px 0; border-bottom: 1px solid #ff6b0022; }
+        .section-title { text-align: center; font-size: 36px; font-weight: 700; margin-bottom: 40px; }
+        .section-title span { color: #ff6b00; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .menu-card {
+            background: rgba(20, 20, 40, 0.9);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #ff6b0044;
+        }
+        .menu-card:hover { transform: translateY(-6px); border-color: #ff6b00; }
+        .menu-img { height: 180px; background: #1a1a3a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .menu-img img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-info { padding: 20px; }
+        .menu-info h3 { font-size: 20px; margin-bottom: 8px; }
+        .menu-info p { color: #aaa; font-size: 13px; margin-bottom: 12px; }
+        .price { font-size: 24px; font-weight: 800; color: #ff6b00; margin-bottom: 15px; }
+        .btn-card {
+            background: transparent; border: 2px solid #ff6b00; color: #ff6b00;
+            padding: 8px 16px; border-radius: 40px; font-weight: 600;
+            cursor: pointer; width: 100%; font-family: inherit; font-size: 14px;
+            transition: 0.3s;
+        }
+        .btn-card:hover { background: #ff6b00; color: #fff; }
+        .cart-sidebar {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100%;
+            background: #0a0a1a; border-left: 2px solid #ff6b00;
+            z-index: 2000; transition: 0.3s; padding: 80px 20px 20px; overflow-y: auto;
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-sidebar h3 { font-size: 24px; margin-bottom: 20px; color: #ff6b00; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #333; }
+        .cart-total { font-size: 20px; font-weight: bold; margin: 20px 0; text-align: right; }
+        .checkout-btn {
+            background: #ff6b00; width: 100%; padding: 14px; border: none;
+            border-radius: 40px; color: white; font-weight: bold; cursor: pointer;
+        }
+        .close-cart { position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1999; display: none; }
+        .cart-overlay.open { display: block; }
+        .order-form-section { background: linear-gradient(135deg, #0f0f2a, #0a0a1a); }
+        .form-container {
+            max-width: 600px; margin: 0 auto; background: rgba(20, 20, 40, 0.9);
+            padding: 35px; border-radius: 32px; border: 1px solid #ff6b0044;
+        }
+        .form-group { margin-bottom: 20px; }
+        input, textarea {
+            width: 100%; padding: 14px; background: #1a1a3a;
+            border: 1px solid #ff6b0044; border-radius: 16px; color: white;
+            font-family: inherit; font-size: 16px;
+        }
+        input:focus, textarea:focus { outline: none; border-color: #ff6b00; }
+        .submit-btn { background: #ff6b00; color: white; padding: 14px; border: none; border-radius: 40px; font-weight: 700; cursor: pointer; width: 100%; }
+        .vk-btn { background: #2787F5; margin-top: 15px; }
+        .vk-btn:hover { background: #1e6bc9; }
+        .contacts-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; text-align: center; }
+        .contact-card {
+            flex: 1; background: rgba(20, 20, 40, 0.9); padding: 25px;
+            border-radius: 28px; border: 1px solid #ff6b0044;
+            transition: 0.3s;
+        }
+        .contact-card:hover { border-color: #ff6b00; }
+        .contact-card i { font-size: 36px; color: #ff6b00; margin-bottom: 12px; }
+        .contact-card a { color: #ff6b00; text-decoration: none; }
+        footer { padding: 30px 0; text-align: center; color: #777; }
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 32px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+    <h1 style="font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #fff, #ff6b00); -webkit-background-clip: text; background-clip: text; color: transparent;">Сар<span style="color: #ff6b00; background: none; -webkit-background-clip: unset;">Найт</span></h1>
+    <p>🌕 круглосуточно | Саратов</p>
+</div>
+        <div class="nav-links">
+            <a href="#menu">Меню</a>
+            <a href="#order">Заказать</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Корзина</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <button class="close-cart" id="closeCartBtn">&times;</button>
+    <h3><i class="fas fa-shopping-cart"></i> Корзина</h3>
+    <div id="cartItemsList"></div>
+    <div class="cart-total">Итого: <span id="cartTotalSum">0</span> ₽</div>
+    <button class="checkout-btn" id="goToOrderBtn">Оформить заказ →</button>
+</div>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="badge">🌙 Работаем 24/7 | Ночная скидка 10% 🌙</div>
+                <h1>Бургеры, <span>домашняя кухня</span> и хрустящий картофель фри</h1>
+                <p>Круглосуточная доставка в Саратове. Минимальный заказ — 450 ₽. Бесплатная доставка.</p>
+                <div class="hero-features">
+                    <div class="hero-feature"><i class="fas fa-clock"></i> 24/7</div>
+                    <div class="hero-feature"><i class="fas fa-truck"></i> до 45 минут</div>
+                    <div class="hero-feature"><i class="fas fa-ruble-sign"></i> от 450 ₽</div>
+                </div>
+            </div>
+            <div class="hero-right">
+    
+    
+    <img src="images/logo11.png" alt="СарНайт" style="max-width: 130%; border-radius: 40px;">
+
+
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">Наше <span>меню</span></h2>
+            <div id="menuContainer"></div>
+        </div>
+    </section>
+
+    <!-- Ночные сеты -->
+    <section id="sets" style="padding: 60px 0; border-bottom: 1px solid #ff6b0022;">
+        <div class="container">
+            <h2 class="section-title">Ночные <span>сеты</span> <i class="fas fa-moon"></i></h2>
+            <p style="text-align:center; margin-bottom:30px;">🌙 Спецпредложения с 00:00 до 06:00. Скидка до 170 ₽</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/set_driver.jpg" alt="Сонный водитель" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Сонный водитель»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Двойной бургер + Картофель фри большой + «Добрый Cola»</p>
+                    <span style="text-decoration: line-through; color:#888;">800 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">630 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Сонный водитель» добавлен!')">Заказать</button>
+                </div>
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/how_mama.jpg" alt="Как у мамы" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Как у мамы»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Пюре с котлетой + Сырный суп с сосисками + Хлеб</p>
+                    <span style="text-decoration: line-through; color:#888;">660 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">530 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Как у мамы» добавлен!')">Заказать</button>
+                </div>
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/student.jpg" alt="Студент" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Студент»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Жареная картошка с сосисками и сыром + «Добрый Апельсин»</p>
+                    <span style="text-decoration: line-through; color:#888;">490 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">390 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Студент» добавлен!')">Заказать</button>
+                </div>
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/night_hrust.jpg" alt="Ночной хруст" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Ночной хруст»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Крылья BBQ + Картошка по-деревенски + Морс</p>
+                    <span style="text-decoration: line-through; color:#888;">700 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">570 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Ночной хруст» добавлен!')">Заказать</button>
+                </div>
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/budget.jpg" alt="Бюджет" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Бюджет»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Пюре с сосисками + Чай + Сахар</p>
+                    <span style="text-decoration: line-through; color:#888;">480 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">450 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Бюджет» добавлен!')">Заказать</button>
+                </div>
+                <div style="background: rgba(20,20,40,0.9); border-radius: 20px; padding: 20px; border: 1px solid #ff6b0044; text-align: center;">
+<img src="images/cozy_evening.jpg" alt="Уютный вечер" style="width:100%; height:150px; object-fit:cover; border-radius:16px; margin-bottom:15px;">
+                    <h3 style="color:#ff6b00;">🌙 «Уютный вечер»</h3>
+                    <p style="font-size:13px; margin:10px 0;">Макароны с котлетой + Сырный суп с сосисками</p>
+                    <span style="text-decoration: line-through; color:#888;">570 ₽</span>
+                    <span style="font-size:28px; font-weight:800; color:#ff6b00; margin-left:10px;">480 ₽</span>
+                    <button class="btn-card" style="margin-top:15px;" onclick="alert('✅ Сет «Уютный вечер» добавлен!')">Заказать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="order-form-section">
+        <div class="container">
+            <h2 class="section-title">Оформить <span>заказ</span></h2>
+            <div class="form-container">
+                <button class="submit-btn vk-btn" id="orderViaVkBtn">
+                    <i class="fab fa-vk"></i> Заказать через ВКонтакте
+                </button>
+                <p style="text-align:center; margin:15px 0">или заполните форму:</p>
+                <form id="orderForm">
+                    <div class="form-group"><input type="text" id="name" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="tel" id="phone" placeholder="Телефон" required></div>
+                    <div class="form-group"><input type="text" id="address" placeholder="Адрес доставки" required></div>
+                    <div class="form-group"><textarea rows="3" id="orderDetails" placeholder="Ваш заказ" readonly></textarea></div>
+                    <div class="form-group"><input type="text" id="comment" placeholder="Комментарий"></div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить заказ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Связь с <span>нами</span></h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <i class="fab fa-vk"></i>
+                    <h3>ВКонтакте</h3>
+                    <a href="https://vk.com/sarnight" target="_blank">vk.com/sarnight</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <a href="mailto:zlobin-av@inbox.ru">zlobin-av@inbox.ru</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Телефон</h3>
+                    <a href="tel:+79603578899">+7 960-357-88-99</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>ИП «СарНайт» | Саратов, ул. Вольская, 127/133 | 24/7</p>
+        <p>© 2026 СарНайт — твой ночной фастфуд в Саратове</p>
+    </div>
+</footer>
+
+<script>
+    const menu = {
+        burgers: [
+            { id: 1, name: "Классический «СарНайт»", desc: "Говяжья котлета 150г, сыр чеддер, салат, огурец, лук", price: 320, img: "images/standart_burger.jpg" },
+            { id: 2, name: "Двойной бургер", desc: "Две котлеты, двойной сыр, бекон, соус чили", price: 490, img: "images/double_burger.jpg" },
+            { id: 3, name: "Острый «Сарыч»", desc: "Халапеньо, сыр с перцем, соус сальса, лук фри", price: 370, img: "images/spicy_burger.jpg" },
+            { id: 4, name: "Куриный «Нежный»", desc: "Куриное филе, соус ранч, айсберг, помидор", price: 340, img: "images/chicken_burger.jpg" }
+        ],
+        snacks: [
+            { id: 5, name: "Картофель фри «СарНайт»", desc: "Двойная обжарка, обсыпка паприка+чеснок", price: 150, img: "images/free.jpg" },
+            { id: 6, name: "Картофель фри большой", desc: "Увеличенная порция", price: 210, img: "images/free2.jpg" },
+            { id: 7, name: "Картошка по-деревенски", desc: "Дольки с кожурой, розмарин, чеснок", price: 170, img: "images/free3.jpg" },
+            { id: 8, name: "Наггетсы (6 шт.)", desc: "Панировка панко, соус на выбор", price: 220, img: "images/nagets.jpg" }
+        ],
+        home: [
+            { id: 9, name: "Пюре с котлетой", desc: "Пюре, котлета из свинины+говядины, подлива", price: 330, img: "images/pure_podliva.jpg" },
+            { id: 10, name: "Пюре с сосисками", desc: "Пюре, сосиски молочные (2 шт), горошек", price: 290, img: "images/pure_sosiski.jpg" },
+            { id: 11, name: "Жареная картошка с сосисками и сыром", desc: "Картофель, сосиски, сыр мацарела", price: 370, img: "images/fried_potato.jpg" },
+            { id: 12, name: "Макароны с котлетой", desc: "Макароны из твердых сортов, котлета, сыр", price: 320, img: "images/makaroni_kotleta.jpg" },
+            { id: 13, name: "Сырный суп с сосисками", desc: "Сливки, сыр, картофель, сосиски, гренки", price: 250, img: "images/sup.jpg" }
+        ],
+        chicken: [
+            { id: 14, name: "Крылья BBQ (6 шт.)", desc: "Крылья в соусе барбекю-медовый, кунжут", price: 350, img: "images/BBQ.jpg" },
+            { id: 15, name: "Курица «Табака» половинка", desc: "Цыпленок, чеснок, перец, соус ткемали", price: 390, img: "images/chicken_tabaka.jpg" }
+        ],
+        drinks: [
+            { id: 16, name: "«Добрый Cola»", desc: "0.5л", price: 100, img: "images/cola.jpg" },
+            { id: 17, name: "«Добрый Апельсин»", desc: "0.5л", price: 100, img: "images/orange.jpg" },
+            { id: 18, name: "Морс клюквенный", desc: "0.5л, домашний", price: 100, img: "images/mors.jpg" },
+            { id: 19, name: "Чай с лимоном", desc: "0.4л", price: 100, img: "images/tea.jpg" },
+            { id: 20, name: "Кофе американо", desc: "0.3л, зерновой", price: 100, img: "images/coffee.jpg" },
+            // Соусы (одна карточка на все 4 соуса)
+            { id: 21, name: "Соусы (4 вида)", desc: "Сырный / Чесночный / Барбекю / Кисло-сладкий", price: 40, img: "images/sous.jpg" }
+        ]
+    };
+
+    let cart = JSON.parse(localStorage.getItem('sarnight_cart')) || [];
+
+    function saveCart() {
+        localStorage.setItem('sarnight_cart', JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function addToCart(item) {
+        const existing = cart.find(i => i.id === item.id);
+        if(existing) existing.quantity++;
+        else cart.push({ ...item, quantity: 1 });
+        saveCart();
+        alert(`✅ ${item.name} добавлен в корзину`);
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveCart();
+        renderCartSidebar();
+    }
+
+    function updateQuantity(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if(item) {
+            item.quantity += delta;
+            if(item.quantity <= 0) removeFromCart(id);
+            else saveCart();
+            renderCartSidebar();
+        }
+    }
+
+    function updateCartUI() {
+        const count = cart.reduce((s, i) => s + i.quantity, 0);
+        document.getElementById('cartCount').innerText = count;
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        document.getElementById('cartTotalSum').innerText = total;
+        const orderDetailsField = document.getElementById('orderDetails');
+        if(orderDetailsField) {
+            const text = cart.map(i => `${i.name} x${i.quantity} = ${i.price * i.quantity}₽`).join('\n');
+            orderDetailsField.value = text + (text ? `\nИтого: ${total}₽` : 'Корзина пуста');
+        }
+    }
+
+    function renderCartSidebar() {
+        const container = document.getElementById('cartItemsList');
+        if(!container) return;
+        if(cart.length === 0) {
+            container.innerHTML = '<p style="color:#aaa;">Корзина пуста</p>';
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div><strong>${item.name}</strong><br>${item.price}₽ × ${item.quantity}</div>
+                    <div>
+                        <button onclick="updateQuantity(${item.id}, -1)" style="background:#333; border:none; color:#ff6b00; padding:4px 8px; border-radius:8px;">-</button>
+                        <span style="margin:0 8px;">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" style="background:#333; border:none; color:#ff6b00; padding:4px 8px; border-radius:8px;">+</button>
+                        <button onclick="removeFromCart(${item.id})" style="background:#ff6b00; border:none; color:white; padding:4px 8px; border-radius:8px; margin-left:8px;">🗑</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        document.getElementById('cartTotalSum').innerText = total;
+    }
+
+    function renderMenu() {
+        const container = document.getElementById('menuContainer');
+        const categories = [
+            { title: "🍔 Бургеры", items: menu.burgers },
+            { title: "🍟 Картофель и закуски", items: menu.snacks },
+            { title: "🍲 Домашняя кухня", items: menu.home },
+            { title: "🍗 Курица и крылья", items: menu.chicken },
+            { title: "🥤 Напитки и соусы", items: menu.drinks }
+        ];
+        container.innerHTML = categories.map(cat => `
+            <h3 style="color:#ff6b00; margin:30px 0 15px;">${cat.title}</h3>
+            <div class="menu-grid">
+                ${cat.items.map(item => `
+                    <div class="menu-card">
+                        <div class="menu-img">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.parentElement.innerHTML='<div style=\'font-size:60px\'>🍔</div>'">
+                        </div>
+                        <div class="menu-info">
+                            <h3>${item.name}</h3>
+                            <p>${item.desc}</p>
+                            <div class="price">${item.price} ₽</div>
+                            <button class="btn-card" onclick='addToCart(${JSON.stringify(item).replace(/'/g, "\\'")})'>+ В корзину</button>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('cartIcon').addEventListener('click', () => {
+        renderCartSidebar();
+        document.getElementById('cartSidebar').classList.add('open');
+        document.getElementById('cartOverlay').classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('cartOverlay').classList.remove('open');
+    });
+    document.getElementById('cartOverlay').addEventListener('click', () => {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('cartOverlay').classList.remove('open');
+    });
+    document.getElementById('goToOrderBtn').addEventListener('click', () => {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('cartOverlay').classList.remove('open');
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('orderViaVkBtn').addEventListener('click', () => {
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        const text = cart.map(i => `${i.name} x${i.quantity}`).join(', ');
+        window.open(`https://vk.com/im?sel=-239118072&text=Здравствуйте! Хочу заказать: ${text}. Итого: ${total}₽`, '_blank');
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+        if(name && phone && address) {
+            alert(`✅ Спасибо, ${name}! Ваш заказ принят. Оператор свяжется с вами.`);
+            cart = [];
+            saveCart();
+            renderCartSidebar();
+            updateCartUI();
+            this.reset();
+        } else alert('Пожалуйста, заполните все поля');
+    });
+
+    renderMenu();
+    updateCartUI();
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+    window.updateQuantity = updateQuantity;
+</script>
+</body>
+</html>
